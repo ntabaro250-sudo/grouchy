@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tabarosince87 — Paintings for Sale</title>
+  <meta name="description" content="Tabarosince87 — a curated collection of paintings for sale. Contact via WhatsApp +250781103497." />
+
+  <!-- Fonts (distinct display + readable body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500,650,750&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Extracted / inspired by attached image */
+      --paper: #d8d0c4;
+      --paper-2:#c9bfb1;
+
+      --cream: #f4efe8;
+      --ivory: #ece6de;
+
+      --sand: #c9a37d;
+      --ochre:#c79d3a;
+      --honey:#d0ad55;
+
+      --brick:#a34a3f;
+      --red:#b23a3a;        /* bright-ish red for emphasis */
+      --wine:#7b2a2b;
+
+      --ink:#131315;
+      --charcoal:#1c1d22;
+
+      --navy:#1a2331;
+      --slate:#2b3a4a;
+      --blue:#1f6f8b;
+
+      --plum:#4b2f5d;
+      --violet:#6a4a86;
+
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+
+      --shadow: 0 18px 45px rgba(18, 16, 14, .20);
+      --shadow-soft: 0 12px 26px rgba(18, 16, 14, .14);
+      --stroke: rgba(17, 16, 14, .16);
+
+      --container: 1120px;
+
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: rgba(15, 14, 13, .92);
+      background:
+        radial-gradient(1200px 760px at 18% -10%, rgba(199,157,58,.35), transparent 60%),
+        radial-gradient(900px 600px at 110% 10%, rgba(31,111,139,.25), transparent 58%),
+        radial-gradient(900px 700px at 50% 110%, rgba(75,47,93,.22), transparent 62%),
+        linear-gradient(180deg, var(--paper), var(--paper-2));
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    button{ font-family:inherit; }
+
+    /* Subtle paper grain */
+    .grain{
+      pointer-events:none;
+      position:fixed; inset:0;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+      opacity:.22;
+    }
+
+    .skip-link{
+      position:absolute; left:-999px; top:auto;
+      width:1px; height:1px; overflow:hidden;
+    }
+    .skip-link:focus{
+      position:fixed; left:16px; top:16px;
+      width:auto; height:auto; padding:10px 12px;
+      background: var(--cream);
+      border: 1px solid var(--stroke);
+      border-radius: 12px;
+      box-shadow: var(--shadow-soft);
+      z-index: 9999;
+    }
+
+    /* Layout */
+    .container{
+      width: min(var(--container), calc(100% - 40px));
+      margin-inline:auto;
+    }
+
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(244,239,232,.72), rgba(244,239,232,.42));
+      border-bottom: 1px solid rgba(19,19,21,.10);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:baseline;
+      gap: 10px;
+      letter-spacing: .04em;
+    }
+    .brand .mark{
+      width: 10px; height: 10px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, var(--honey), var(--red));
+      box-shadow: 0 10px 20px rgba(178,58,58,.25);
+      transform: translateY(-2px);
+    }
+    .brand .name{
+      font-family: Fraunces, serif;
+      font-weight: 750;
+      font-size: clamp(18px, 2vw, 22px);
+    }
+    .brand .tag{
+      font-size: 12px;
+      opacity:.72;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(19,19,21,.12);
+      background: rgba(244,239,232,.7);
+      box-shadow: 0 10px 22px rgba(18,16,14,.06);
+      transition: transform .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease);
+      cursor:pointer;
+      user-select:none;
+      font-weight: 650;
+      font-size: 13px;
+      letter-spacing: .02em;
+    }
+    .pill:hover{ transform: translateY(-1px); border-color: rgba(178,58,58,.35); }
+    .pill:active{ transform: translateY(0px) scale(.98); }
+
+    .pill .dot{
+      width: 8px; height: 8px; border-radius: 999px;
+      background: var(--ink);
+      box-shadow: 0 0 0 3px rgba(19,19,21,.08);
+    }
+
+    .pill.whatsapp{
+      border-color: rgba(178,58,58,.35);
+      background: linear-gradient(180deg, rgba(178,58,58,.14), rgba(244,239,232,.75));
+    }
+    .pill.whatsapp .dot{
+      background: var(--red);
+      box-shadow: 0 0 0 3px rgba(178,58,58,.12);
+    }
+
+    /* Sections */
+    main{ position:relative; }
+
+    section{
+      padding: clamp(30px, 4.2vw, 56px) 0;
+    }
+
+    /* Home (contrasting scheme: warm + light) */
+    .home{
+      position:relative;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(18px, 3vw, 28px);
+      align-items:stretch;
+      padding-top: clamp(16px, 2.4vw, 26px);
+    }
+
+    @media (max-width: 920px){
+      .hero{ grid-template-columns: 1fr; }
+    }
+
+    .hero-copy{
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(19,19,21,.12);
+      background:
+        radial-gradient(1200px 700px at 10% 20%, rgba(199,157,58,.28), transparent 55%),
+        radial-gradient(900px 600px at 110% 20%, rgba(178,58,58,.18), transparent 56%),
+        linear-gradient(180deg, rgba(244,239,232,.92), rgba(236,230,222,.82));
+      box-shadow: var(--shadow);
+      padding: clamp(18px, 2.6vw, 26px);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .hero-copy:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(12px 12px at 18% 22%, rgba(19,19,21,.18), transparent 60%),
+        radial-gradient(14px 14px at 78% 28%, rgba(178,58,58,.22), transparent 60%),
+        radial-gradient(12px 12px at 62% 76%, rgba(31,111,139,.18), transparent 60%),
+        radial-gradient(16px 16px at 26% 72%, rgba(75,47,93,.18), transparent 60%);
+      opacity:.6;
+      pointer-events:none;
+      filter: blur(.2px);
+      mask: linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.35));
+    }
+
+    .kicker{
+      display:flex; align-items:center; gap:10px;
+      font-weight: 700;
+      letter-spacing:.16em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: rgba(19,19,21,.7);
+      position:relative;
+      z-index:1;
+    }
+    .kicker span{
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(199,157,58,.16);
+      border: 1px solid rgba(199,157,58,.28);
+    }
+
+    h1{
+      font-family: Fraunces, serif;
+      font-weight: 750;
+      line-height: 1.02;
+      letter-spacing: -.02em;
+      font-size: clamp(34px, 4.2vw, 60px);
+      margin: 12px 0 10px;
+      position:relative;
+      z-index:1;
+    }
+
+    .lead{
+      font-size: clamp(14px, 1.3vw, 16px);
+      line-height: 1.6;
+      color: rgba(19,19,21,.78);
+      max-width: 58ch;
+      position:relative;
+      z-index:1;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      margin-top: 18px;
+      position:relative;
+      z-index:1;
+    }
+
+    .btn{
+      appearance:none;
+      border: 1px solid rgba(19,19,21,.14);
+      border-radius: 999px;
+      padding: 12px 14px;
+      background: rgba(244,239,232,.85);
+      box-shadow: 0 14px 30px rgba(18,16,14,.10);
+      cursor:pointer;
+      font-weight: 700;
+      letter-spacing:.02em;
+      transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease);
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow: 0 18px 40px rgba(18,16,14,.14); border-color: rgba(178,58,58,.26); }
+    .btn:active{ transform: translateY(0) scale(.98); }
+
+    .btn.primary{
+      border-color: rgba(178,58,58,.4);
+      background:
+        linear-gradient(180deg, rgba(178,58,58,.18), rgba(244,239,232,.85));
+    }
+    .btn.primary:hover{
+      border-color: rgba(178,58,58,.6);
+      background:
+        linear-gradient(180deg, rgba(178,58,58,.22), rgba(244,239,232,.9));
+    }
+
+    .hero-stage{
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(19,19,21,.12);
+      background:
+        radial-gradient(1200px 800px at 10% 20%, rgba(31,111,139,.20), transparent 56%),
+        radial-gradient(900px 700px at 110% 10%, rgba(75,47,93,.18), transparent 58%),
+        linear-gradient(180deg, rgba(28,29,34,.84), rgba(19,19,21,.88));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+      min-height: 320px;
+    }
+
+    .stage-topline{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(244,239,232,.10);
+      color: rgba(244,239,232,.86);
+      font-size: 13px;
+      letter-spacing:.08em;
+      text-transform: uppercase;
+    }
+
+    .stage-topline .status{
+      display:flex; align-items:center; gap:10px;
+      opacity:.95;
+    }
+    .status i{
+      width: 9px; height: 9px; border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, var(--honey), var(--red));
+      box-shadow: 0 0 0 4px rgba(178,58,58,.14), 0 12px 26px rgba(178,58,58,.22);
+    }
+
+    .canvas-wrap{
+      position:relative;
+      padding: 14px;
+      height: calc(100% - 50px);
+    }
+
+    canvas#gallery{
+      width:100%;
+      height: 420px;
+      display:block;
+      border-radius: calc(var(--radius-lg) - 6px);
+      background:
+        radial-gradient(900px 520px at 20% 30%, rgba(199,157,58,.16), transparent 60%),
+        radial-gradient(900px 520px at 90% 20%, rgba(178,58,58,.14), transparent 60%),
+        radial-gradient(900px 520px at 60% 90%, rgba(31,111,139,.14), transparent 60%),
+        linear-gradient(180deg, rgba(244,239,232,.06), rgba(244,239,232,.02));
+      box-shadow: inset 0 0 0 1px rgba(244,239,232,.08);
+      outline: none;
+    }
+
+    @media (max-width: 520px){
+      canvas#gallery{ height: 520px; }
+    }
+
+    .hint{
+      position:absolute;
+      left: 18px; right: 18px; bottom: 18px;
+      display:flex; justify-content:space-between; gap:12px;
+      color: rgba(244,239,232,.8);
+      font-size: 12px;
+      letter-spacing:.02em;
+      opacity:.9;
+      pointer-events:none;
+    }
+    .hint .kbd{
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(244,239,232,.16);
+      background: rgba(19,19,21,.35);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 14px 30px rgba(0,0,0,.22);
+    }
+
+    /* About (contrasting scheme: cool + dark) */
+    .about{
+      position:relative;
+      color: rgba(244,239,232,.92);
+      background:
+        radial-gradient(1000px 600px at 18% 10%, rgba(31,111,139,.35), transparent 60%),
+        radial-gradient(900px 600px at 110% 10%, rgba(75,47,93,.35), transparent 58%),
+        radial-gradient(900px 700px at 30% 110%, rgba(178,58,58,.18), transparent 60%),
+        linear-gradient(180deg, rgba(19,19,21,.96), rgba(22,23,28,.96));
+      border-top: 1px solid rgba(244,239,232,.10);
+      border-bottom: 1px solid rgba(244,239,232,.10);
+    }
+
+    .about-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(16px, 3vw, 28px);
+      align-items:start;
+    }
+    @media (max-width: 920px){
+      .about-grid{ grid-template-columns: 1fr; }
+    }
+
+    .about h2{
+      font-family: Fraunces, serif;
+      font-weight: 750;
+      letter-spacing: -.02em;
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3.2vw, 44px);
+      line-height: 1.05;
+    }
+    .about p{
+      margin: 0 0 14px;
+      line-height: 1.7;
+      color: rgba(244,239,232,.82);
+      font-size: 15px;
+      max-width: 70ch;
+    }
+
+    .about-panel{
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(244,239,232,.12);
+      background:
+        radial-gradient(900px 520px at 20% 20%, rgba(199,157,58,.16), transparent 60%),
+        radial-gradient(900px 520px at 110% 40%, rgba(178,58,58,.14), transparent 60%),
+        linear-gradient(180deg, rgba(244,239,232,.06), rgba(244,239,232,.02));
+      box-shadow: 0 24px 60px rgba(0,0,0,.35);
+      padding: clamp(16px, 2.4vw, 22px);
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .stat{
+      border-radius: 16px;
+      border: 1px solid rgba(244,239,232,.12);
+      background: rgba(19,19,21,.28);
+      padding: 12px 12px;
+      backdrop-filter: blur(10px);
+    }
+    .stat .n{
+      font-family: Fraunces, serif;
+      font-weight: 750;
+      font-size: 22px;
+      letter-spacing: -.02em;
+    }
+    .stat .l{
+      margin-top: 4px;
+      font-size: 12px;
+      letter-spacing:.12em;
+      text-transform: uppercase;
+      color: rgba(244,239,232,.72);
+    }
+
+    footer{
+      padding: 28px 0 38px;
+      color: rgba(19,19,21,.7);
+    }
+    .footer-row{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 16px;
+      flex-wrap:wrap;
+    }
+    .fine{
+      font-size: 12px;
+      line-height: 1.5;
+      max-width: 70ch;
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index: 200;
+      background: rgba(10,10,12,.55);
+      backdrop-filter: blur(10px);
+    }
+    .modal[aria-hidden="false"]{ display:flex; }
+
+    .dialog{
+      width: min(980px, 100%);
+      border-radius: 26px;
+      border: 1px solid rgba(244,239,232,.16);
+      background:
+        radial-gradient(900px 520px at 20% 10%, rgba(199,157,58,.18), transparent 60%),
+        radial-gradient(900px 520px at 100% 30%, rgba(31,111,139,.16), transparent 60%),
+        radial-gradient(900px 520px at 60% 110%, rgba(75,47,93,.16), transparent 60%),
+        linear-gradient(180deg, rgba(244,239,232,.92), rgba(236,230,222,.86));
+      box-shadow: 0 40px 120px rgba(0,0,0,.45);
+      overflow:hidden;
+      transform: translateY(10px) scale(.985);
+      opacity: 0;
+      animation: pop .28s var(--ease) forwards;
+    }
+    @keyframes pop{
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .dialog-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(19,19,21,.10);
+    }
+    .dialog-title{
+      font-weight: 800;
+      letter-spacing:.02em;
+    }
+
+    .icon-btn{
+      width: 40px; height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(19,19,21,.12);
+      background: rgba(244,239,232,.8);
+      cursor:pointer;
+      transition: transform .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease);
+    }
+    .icon-btn:hover{ transform: translateY(-1px); border-color: rgba(178,58,58,.35); }
+    .icon-btn:active{ transform: scale(.98); }
+
+    .dialog-body{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 0;
+      min-height: 380px;
+    }
+    @media (max-width: 860px){
+      .dialog-body{ grid-template-columns: 1fr; }
+    }
+
+    .preview{
+      padding: 16px;
+      border-right: 1px solid rgba(19,19,21,.10);
+    }
+    @media (max-width: 860px){
+      .preview{ border-right: none; border-bottom: 1px solid rgba(19,19,21,.10); }
+    }
+
+    canvas#previewCanvas{
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      display:block;
+      border-radius: 18px;
+      background:
+        radial-gradient(900px 520px at 20% 20%, rgba(178,58,58,.15), transparent 60%),
+        radial-gradient(900px 520px at 90% 20%, rgba(199,157,58,.16), transparent 60%),
+        radial-gradient(900px 520px at 60% 90%, rgba(31,111,139,.12), transparent 60%),
+        linear-gradient(180deg, rgba(19,19,21,.06), rgba(19,19,21,.02));
+      box-shadow: inset 0 0 0 1px rgba(19,19,21,.10);
+      outline:none;
+    }
+
+    .details{
+      padding: 16px 16px 18px;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+
+    .price{
+      font-family: Fraunces, serif;
+      font-weight: 750;
+      font-size: 30px;
+      letter-spacing:-.02em;
+      margin: 2px 0 0;
+    }
+    .meta{
+      color: rgba(19,19,21,.72);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .cta{
+      margin-top:auto;
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+
+    .wa{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 14px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(178,58,58,.38);
+      background:
+        linear-gradient(180deg, rgba(178,58,58,.16), rgba(244,239,232,.86));
+      box-shadow: 0 18px 40px rgba(178,58,58,.14);
+      transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease);
+      cursor:pointer;
+      font-weight: 800;
+      letter-spacing:.02em;
+    }
+    .wa:hover{ transform: translateY(-1px); border-color: rgba(178,58,58,.62); box-shadow: 0 22px 54px rgba(178,58,58,.20); }
+    .wa:active{ transform: translateY(0) scale(.99); }
+
+    .wa .badge{
+      font-size: 12px;
+      letter-spacing:.12em;
+      text-transform: uppercase;
+      color: rgba(19,19,21,.72);
+      font-weight: 800;
+    }
+
+    /* Reveal animation */
+    .reveal{
+      opacity:0;
+      transform: translateY(10px);
+    }
+    .reveal.in{
+      opacity:1;
+      transform: translateY(0);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Tabarosince87 home">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="name">Tabarosince87</span>
+        <span class="tag">studio sale</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a class="pill" href="#home"><span class="dot" aria-hidden="true"></span>Home</a>
+        <a class="pill" href="#about"><span class="dot" aria-hidden="true" style="background: var(--blue)"></span>About</a>
+        <a class="pill whatsapp" href="https://wa.me/250781103497" target="_blank" rel="noreferrer">
+          <span class="dot" aria-hidden="true"></span>
+          WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section id="home" class="home">
+      <div class="container hero">
+        <div class="hero-copy reveal">
+          <div class="kicker">
+            <span>Original Works</span>
+            <span style="background: rgba(31,111,139,.12); border-color: rgba(31,111,139,.26);">Canvas Gallery</span>
+          </div>
+
+          <h1>Paintings that feel handmade — because they are.</h1>
+          <p class="lead">
+            Browse a curated selection of artworks. Hover to feel the texture, click to preview and message instantly on WhatsApp.
+            Colors and mood are inspired by the featured floral palette: warm earths with cool, inky accents.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn primary" type="button" id="scrollToGallery">Explore paintings</button>
+            <a class="btn" href="#about">About the studio</a>
+          </div>
+        </div>
+
+        <div class="hero-stage reveal" aria-label="Interactive painting gallery">
+          <div class="stage-topline">
+            <div class="status"><i aria-hidden="true"></i> Live canvas grid</div>
+            <div style="opacity:.75;">Hover • Click • Responsive</div>
+          </div>
+
+          <div class="canvas-wrap" id="galleryWrap">
+            <canvas id="gallery" tabindex="0" aria-label="Paintings grid. Use mouse to hover and click."></canvas>
+            <div class="hint" aria-hidden="true">
+              <div class="kbd">Hover: lift + glow</div>
+              <div class="kbd">Click: open preview</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <h2>About Tabarosince87</h2>
+          <p>
+            Tabarosince87 is a small studio storefront for selling paintings directly—no middle layers.
+            The interface is designed to feel tactile: soft paper tones, carved shadows, and color accents drawn from the artwork itself.
+          </p>
+          <p>
+            Want to purchase or ask for a custom size? Click any painting and message directly.
+            You’ll be taken to WhatsApp with the artwork name and price prefilled.
+          </p>
+        </div>
+
+        <aside class="about-panel reveal" aria-label="Studio details">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
+            <div>
+              <div style="font-size:12px; letter-spacing:.16em; text-transform:uppercase; opacity:.75; font-weight:800;">Contact</div>
+              <div style="font-family:Fraunces, serif; font-weight:750; font-size:22px; letter-spacing:-.01em; margin-top:6px;">
+                WhatsApp: +250781103497
+              </div>
+              <div style="opacity:.78; margin-top:6px; line-height:1.6; font-size:14px;">
+                Available for inquiries, reservations, and delivery discussions.
+              </div>
+            </div>
+            <a class="pill whatsapp" href="https://wa.me/250781103497" target="_blank" rel="noreferrer" style="align-self:flex-start;">
+              <span class="dot" aria-hidden="true"></span>
+              Message
+            </a>
+          </div>
+
+          <div class="stats" role="list" aria-label="Highlights">
+            <div class="stat" role="listitem">
+              <div class="n" id="statWorks">—</div>
+              <div class="l">Works shown</div>
+            </div>
+            <div class="stat" role="listitem">
+              <div class="n">Canvas</div>
+              <div class="l">Interactive UI</div>
+            </div>
+            <div class="stat" role="listitem">
+              <div class="n">Responsive</div>
+              <div class="l">Mobile-first</div>
+            </div>
+            <div class="stat" role="listitem">
+              <div class="n">Direct</div>
+              <div class="l">WhatsApp sales</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footer-row">
+        <div class="fine">
+          <strong style="font-family:Fraunces, serif;">Tabarosince87</strong> — Paintings for sale.
+          Canvas visuals are generated in-code (no external images) and styled using the artwork-inspired palette.
+        </div>
+        <div class="fine">
+          <a class="pill whatsapp" href="https://wa.me/250781103497" target="_blank" rel="noreferrer">
+            <span class="dot" aria-hidden="true"></span>
+            WhatsApp +250781103497
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Painting preview">
+    <div class="dialog" role="document">
+      <div class="dialog-top">
+        <div class="dialog-title" id="modalTitle">Painting</div>
+        <button class="icon-btn" id="closeModal" type="button" aria-label="Close preview">
+          <!-- inline svg -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="rgba(19,19,21,.85)" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <div class="preview">
+          <canvas id="previewCanvas" tabindex="0" aria-label="Large painting preview"></canvas>
+        </div>
+        <div class="details">
+          <div>
+            <div style="font-size:12px; letter-spacing:.16em; text-transform:uppercase; opacity:.7; font-weight:800;">Price</div>
+            <div class="price" id="modalPrice">—</div>
+          </div>
+
+          <div class="meta" id="modalMeta">
+            Hand-drawn canvas preview with petal-like forms, inspired by the palette of the featured artwork.
+          </div>
+
+          <div class="cta">
+            <a class="wa" id="waBtn" href="#" target="_blank" rel="noreferrer" aria-label="Contact on WhatsApp">
+              <div>
+                <div style="display:flex; gap:10px; align-items:center;">
+                  <span style="width:10px;height:10px;border-radius:999px;background:var(--red); box-shadow: 0 0 0 4px rgba(178,58,58,.14);" aria-hidden="true"></span>
+                  <span>Contact on WhatsApp</span>
+                </div>
+                <div class="badge">+250781103497</div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 17L17 7" stroke="rgba(19,19,21,.8)" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M9 7H17V15" stroke="rgba(19,19,21,.8)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <button class="btn" type="button" id="nextBtn" aria-label="Next painting">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // ---------- Data ----------
+      const WHATSAPP_NUMBER = "250781103497";
+
+      // Palette derived from the attached artwork (warm earth + cool accents)
+      const palette = {
+        paper: "#d8d0c4",
+        cream: "#f4efe8",
+        ochre: "#c79d3a",
+        honey: "#d0ad55",
+        sand: "#c9a37d",
+        brick: "#a34a3f",
+        red: "#b23a3a",
+        ink: "#131315",
+        navy: "#1a2331",
+        blue: "#1f6f8b",
+        plum: "#4b2f5d",
+        violet: "#6a4a86",
+        whitePetal: "#e9edf3"
+      };
+
+      // "Painting images" are procedurally generated on canvas (no external URLs).
+      const paintings = [
+        { id: "T87-01", title: "Paper Blooms (Ivory)", price: "RWF 95,000", accents: ["#e9edf3", palette.ochre, palette.ink, palette.red] },
+        { id: "T87-02", title: "Midnight Petals", price: "RWF 120,000", accents: [palette.ink, palette.violet, palette.blue, palette.honey] },
+        { id: "T87-03", title: "Ochre Study", price: "RWF 80,000", accents: [palette.ochre, palette.sand, palette.brick, palette.navy] },
+        { id: "T87-04", title: "Crimson Center", price: "RWF 110,000", accents: [palette.red, palette.brick, "#e9edf3", palette.plum] },
+        { id: "T87-05", title: "Cool Arc (Blue/Plum)", price: "RWF 105,000", accents: [palette.blue, palette.plum, palette.ink, palette.honey] },
+        { id: "T87-06", title: "Sunlit Layers", price: "RWF 90,000", accents: [palette.honey, palette.ochre, "#e9edf3", palette.navy] },
+        { id: "T87-07", title: "Violet Whisper", price: "RWF 100,000", accents: [palette.violet, palette.plum, "#e9edf3", palette.red] },
+        { id: "T87-08", title: "Earth & Ink", price: "RWF 130,000", accents: [palette.sand, palette.brick, palette.ink, palette.blue] }
+      ];
+
+      // Update stats
+      const statWorks = document.getElementById("statWorks");
+      statWorks.textContent = String(paintings.length).padStart(2, "0");
+
+      // ---------- Helpers ----------
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+
+      function hexToRgb(hex){
+        const h = hex.replace("#","");
+        const full = h.length === 3 ? h.split("").map(c=>c+c).join("") : h;
+        const n = parseInt(full, 16);
+        return { r:(n>>16)&255, g:(n>>8)&255, b:n&255 };
+      }
+
+      function mix(c1, c2, t){
+        const a = hexToRgb(c1), b = hexToRgb(c2);
+        const r = Math.round(lerp(a.r, b.r, t));
+        const g = Math.round(lerp(a.g, b.g, t));
+        const b2= Math.round(lerp(a.b, b.b, t));
+        return `rgb(${r} ${g} ${b2})`;
+      }
+
+      function roundRect(ctx, x, y, w, h, r){
+        const rr = Math.min(r, w/2, h/2);
+        ctx.beginPath();
+        ctx.moveTo(x+rr, y);
+        ctx.arcTo(x+w, y, x+w, y+h, rr);
+        ctx.arcTo(x+w, y+h, x, y+h, rr);
+        ctx.arcTo(x, y+h, x, y, rr);
+        ctx.arcTo(x, y, x+w, y, rr);
+        ctx.closePath();
+      }
+
+      function drawNoise(ctx, x, y, w, h, alpha=0.055){
+        const img = ctx.getImageData(x, y, w, h);
+        const d = img.data;
+        for(let i=0;i<d.length;i+=4){
+          const n = (Math.random()*22)|0;
+          d[i] = Math.min(255, d[i] + n);
+          d[i+1] = Math.min(255, d[i+1] + n);
+          d[i+2] = Math.min(255, d[i+2] + n);
+          d[i+3] = Math.max(d[i+3], Math.round(255*alpha));
+        }
+        ctx.putImageData(img, x, y);
+      }
+
+      // ---------- Canvas Grid (Cards) ----------
+      const canvas = document.getElementById("gallery");
+      const ctx = canvas.getContext("2d");
+
+      let dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1)); // keep performant
+      let rect = canvas.getBoundingClientRect();
+
+      const state = {
+        mouseX: -1,
+        mouseY: -1,
+        hoverIndex: -1,
+        pressed: false,
+        t: 0,
+        cardAnim: paintings.map(() => ({ lift: 0, glow: 0 })),
+        layout: []
+      };
+
+      function resize(){
+        rect = canvas.getBoundingClientRect();
+        dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        computeLayout();
+      }
+
+      function computeLayout(){
+        const w = rect.width;
+        const h = rect.height;
+
+        // Responsive columns based on width
+        const cols = w < 520 ? 1 : (w < 820 ? 2 : 3);
+        const gap = clamp(w * 0.03, 14, 22);
+        const pad = clamp(w * 0.03, 14, 22);
+
+        const cardW = (w - pad*2 - gap*(cols-1)) / cols;
+        const cardH = clamp(cardW * 0.72, 150, 210);
+
+        const rows = Math.ceil(paintings.length / cols);
+        const totalH = rows * cardH + (rows-1)*gap;
+
+        // Vertically center if extra space
+        const startY = pad + Math.max(0, (h - pad*2 - totalH) / 2);
+
+        state.layout = paintings.map((p, i) => {
+          const r = Math.floor(i / cols);
+          const c = i % cols;
+          const x = pad + c*(cardW + gap);
+          const y = startY + r*(cardH + gap);
+          return { x, y, w: cardW, h: cardH, r: clamp(cardW*0.08, 14, 18) };
+        });
+      }
+
+      function cardAt(x,y){
+        for(let i=0;i<state.layout.length;i++){
+          const L = state.layout[i];
+          if(x >= L.x && x <= L.x+L.w && y >= L.y && y <= L.y+L.h) return i;
+        }
+        return -1;
+      }
+
+      function drawPaintingPreview(ctx, x, y, w, h, accents, seed=1){
+        // pseudo random based on seed
+        const rand = (() => {
+          let s = seed * 99991;
+          return () => (s = (s*48271) % 0x7fffffff) / 0x7fffffff;
+        })();
+
+        // background
+        const g = ctx.createLinearGradient(x, y, x+w, y+h);
+        g.addColorStop(0, mix(palette.cream, accents[0], 0.18));
+        g.addColorStop(1, mix(palette.paper, accents[2] || palette.ink, 0.12));
+        ctx.fillStyle = g;
+        ctx.fillRect(x, y, w, h);
+
+        // big arc bands (like the reference)
+        const cx = x + w*0.62, cy = y + h*0.34;
+        const baseR = Math.min(w,h)*0.92;
+        const bands = 7;
+        for(let i=0;i<bands;i++){
+          const rr = baseR * (1 - i*0.085);
+          ctx.beginPath();
+          ctx.strokeStyle = mix(accents[(i)%accents.length], palette.paper, 0.12);
+          ctx.lineWidth = Math.max(10, w*0.07);
+          ctx.globalAlpha = 0.20 + i*0.04;
+          ctx.arc(cx, cy, rr, Math.PI*0.95, Math.PI*1.95);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+
+        // petal rosettes
+        const rosettes = 4 + Math.floor(rand()*3);
+        for(let rI=0;rI<rosettes;rI++){
+          const rcx = x + w*(0.22 + rand()*0.62);
+          const rcy = y + h*(0.28 + rand()*0.58);
+          const R = Math.min(w,h)*(0.14 + rand()*0.12);
+          const petals = 12 + Math.floor(rand()*10);
+          const col = accents[rI % accents.length];
+
+          for(let p=0;p<petals;p++){
+            const ang = (p/petals)*Math.PI*2;
+            const pr = R*(0.55 + rand()*0.5);
+            const px = rcx + Math.cos(ang)*R*0.35;
+            const py = rcy + Math.sin(ang)*R*0.35;
+
+            const grad = ctx.createRadialGradient(px, py, 1, px, py, pr);
+            grad.addColorStop(0, mix(col, "#ffffff", 0.25));
+            grad.addColorStop(0.65, mix(col, palette.ink, 0.08));
+            grad.addColorStop(1, "rgba(0,0,0,0)");
+
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.ellipse(px, py, pr*0.9, pr*0.55, ang, 0, Math.PI*2);
+            ctx.fill();
+          }
+
+          // center coil
+          ctx.save();
+          ctx.translate(rcx, rcy);
+          ctx.strokeStyle = mix(col, palette.ink, 0.35);
+          ctx.lineWidth = 2;
+          ctx.globalAlpha = 0.55;
+          ctx.beginPath();
+          const loops = 26;
+          for(let i=0;i<loops;i++){
+            const t = i/(loops-1);
+            const a = t * Math.PI*5.2;
+            const rr = (1-t) * R*0.34;
+            const px = Math.cos(a)*rr;
+            const py = Math.sin(a)*rr;
+            if(i===0) ctx.moveTo(px,py);
+            else ctx.lineTo(px,py);
+          }
+          ctx.stroke();
+          ctx.restore();
+          ctx.globalAlpha = 1;
+        }
+
+        // light vignette
+        const vg = ctx.createRadialGradient(x+w*0.5, y+h*0.45, Math.min(w,h)*0.1, x+w*0.5, y+h*0.45, Math.max(w,h)*0.8);
+        vg.addColorStop(0, "rgba(255,255,255,0)");
+        vg.addColorStop(1, "rgba(0,0,0,0.18)");
+        ctx.fillStyle = vg;
+        ctx.fillRect(x, y, w, h);
+      }
+
+      function drawCard(i){
+        const L = state.layout[i];
+        if(!L) return;
+
+        const anim = state.cardAnim[i];
+        const isHover = i === state.hoverIndex;
+
+        // Animate lift/glow
+        anim.lift = lerp(anim.lift, isHover ? 1 : 0, 0.12);
+        anim.glow = lerp(anim.glow, isHover ? 1 : 0, 0.10);
+
+        const liftPx = anim.lift * 6;
+        const sx = L.x - anim.lift * 4;
+        const sy = L.y - liftPx;
+        const sw = L.w + anim.lift * 8;
+        const sh = L.h + anim.lift * 8;
+
+        // Card background/border colors (warm/cool palette)
+        const p = paintings[i];
+        const bg1 = mix(palette.cream, p.accents[0], 0.14);
+        const bg2 = mix(palette.paper, p.accents[2] || palette.ink, 0.10);
+        const border = mix(p.accents[1] || palette.ochre, palette.ink, 0.22);
+
+        // Shadow changes to complementary shade on hover
+        const shadowColor = isHover
+          ? mix(p.accents[0] || palette.red, palette.blue, 0.45)
+          : "rgba(0,0,0,.22)";
+
+        // Shadow
+        ctx.save();
+        ctx.shadowColor = shadowColor;
+        ctx.shadowBlur = isHover ? 28 : 18;
+        ctx.shadowOffsetY = isHover ? 14 : 10;
+        ctx.shadowOffsetX = 0;
+
+        roundRect(ctx, sx, sy, sw, sh, L.r + anim.lift*2);
+        ctx.fillStyle = bg1;
+        ctx.fill();
+        ctx.restore();
+
+        // Fill with subtle gradient
+        const g = ctx.createLinearGradient(sx, sy, sx+sw, sy+sh);
+        g.addColorStop(0, bg1);
+        g.addColorStop(1, bg2);
+
+        roundRect(ctx, sx, sy, sw, sh, L.r + anim.lift*2);
+        ctx.fillStyle = g;
+        ctx.fill();
+
+        // Border
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = border;
+        ctx.globalAlpha = 0.9;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        // Inner "image" preview area
+        const pad = 12 + anim.lift*2;
+        const imgH = sh * 0.62;
+        const ix = sx + pad, iy = sy + pad, iw = sw - pad*2, ih = imgH - pad*0.5;
+
+        roundRect(ctx, ix, iy, iw, ih, 14);
+        ctx.save();
+        ctx.clip();
+        drawPaintingPreview(ctx, ix, iy, iw, ih, p.accents, i+1);
+        ctx.restore();
+
+        // Image stroke
+        ctx.strokeStyle = "rgba(255,255,255,.18)";
+        ctx.lineWidth = 1;
+        roundRect(ctx, ix, iy, iw, ih, 14);
+        ctx.stroke();
+
+        // Text
+        const tx = sx + pad;
+        const ty = sy + imgH + 14;
+
+        ctx.fillStyle = "rgba(19,19,21,.88)";
+        ctx.font = `700 14px Inter, sans-serif`;
+        ctx.fillText(p.title, tx, ty);
+
+        ctx.fillStyle = "rgba(19,19,21,.72)";
+        ctx.font = `600 12px Inter, sans-serif`;
+        ctx.fillText(p.id, tx, ty + 18);
+
+        // Price badge
+        const price = p.price;
+        ctx.font = `800 12px Inter, sans-serif`;
+        const pw = ctx.measureText(price).width + 22;
+        const ph = 26;
+        const px = sx + sw - pad - pw;
+        const py = sy + sh - pad - ph;
+
+        const priceBg = mix(palette.cream, palette.red, 0.10);
+        const priceBorder = "rgba(178,58,58,.40)";
+
+        ctx.save();
+        ctx.shadowColor = "rgba(178,58,58,.20)";
+        ctx.shadowBlur = 20 * (0.45 + anim.glow*0.7);
+        ctx.shadowOffsetY = 10;
+        roundRect(ctx, px, py, pw, ph, 999);
+        ctx.fillStyle = priceBg;
+        ctx.fill();
+        ctx.restore();
+
+        ctx.strokeStyle = priceBorder;
+        ctx.lineWidth = 1;
+        roundRect(ctx, px, py, pw, ph, 999);
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(19,19,21,.86)";
+        ctx.fillText(price, px + 11, py + 17.5);
+
+        // Hover highlight line
+        if(anim.glow > 0.01){
+          ctx.globalAlpha = anim.glow * 0.85;
+          ctx.strokeStyle = mix(p.accents[0], palette.red, 0.35);
+          ctx.lineWidth = 2;
+          roundRect(ctx, sx+1, sy+1, sw-2, sh-2, L.r + 10);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      function render(){
+        state.t += 1/60;
+
+        // Clear
+        ctx.clearRect(0, 0, rect.width, rect.height);
+
+        // Gentle ambient overlay
+        const amb = ctx.createRadialGradient(rect.width*0.2, rect.height*0.2, 40, rect.width*0.2, rect.height*0.2, rect.width*1.2);
+        amb.addColorStop(0, "rgba(208,173,85,0.10)");
+        amb.addColorStop(0.5, "rgba(31,111,139,0.07)");
+        amb.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = amb;
+        ctx.fillRect(0, 0, rect.width, rect.height);
+
+        // Determine hover index
+        const idx = cardAt(state.mouseX, state.mouseY);
+        state.hoverIndex = idx;
+
+        // Draw cards
+        for(let i=0;i<paintings.length;i++) drawCard(i);
+
+        requestAnimationFrame(render);
+      }
+
+      // ---------- Mouse / Touch events ----------
+      function pointerPos(ev){
+        const r = canvas.getBoundingClientRect();
+        const x = (ev.clientX - r.left);
+        const y = (ev.clientY - r.top);
+        return {x,y};
+      }
+
+      canvas.addEventListener("mousemove", (ev) => {
+        const p = pointerPos(ev);
+        state.mouseX = p.x;
+        state.mouseY = p.y;
+        canvas.style.cursor = (cardAt(p.x,p.y) !== -1) ? "pointer" : "default";
+      });
+
+      canvas.addEventListener("mouseleave", () => {
+        state.mouseX = -999;
+        state.mouseY = -999;
+        state.hoverIndex = -1;
+        canvas.style.cursor = "default";
+      });
+
+      canvas.addEventListener("click", (ev) => {
+        const p = pointerPos(ev);
+        const idx = cardAt(p.x,p.y);
+        if(idx !== -1) openModal(idx);
+      });
+
+      // Touch support
+      canvas.addEventListener("touchstart", (ev) => {
+        const t = ev.touches[0];
+        if(!t) return;
+        const r = canvas.getBoundingClientRect();
+        const x = t.clientX - r.left;
+        const y = t.clientY - r.top;
+        state.mouseX = x; state.mouseY = y;
+      }, {passive:true});
+
+      canvas.addEventListener("touchend", () => {
+        const idx = cardAt(state.mouseX, state.mouseY);
+        if(idx !== -1) openModal(idx);
+      }, {passive:true});
+
+      // ---------- Modal ----------
+      const modal = document.getElementById("modal");
+      const closeModalBtn = document.getElementById("closeModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalPrice = document.getElementById("modalPrice");
+      const modalMeta = document.getElementById("modalMeta");
+      const waBtn = document.getElementById("waBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      const previewCanvas = document.getElementById("previewCanvas");
+      const pctx = previewCanvas.getContext("2d");
+      let previewRect = previewCanvas.getBoundingClientRect();
+      let currentIndex = 0;
+
+      function setAriaHidden(el, hidden){
+        el.setAttribute("aria-hidden", hidden ? "true" : "false");
+      }
+
+      function waLinkFor(p){
+        const text = encodeURIComponent(`Hello Tabarosince87, I'm interested in "${p.title}" (${p.id}) priced at ${p.price}. Is it still available?`);
+        return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+      }
+
+      function resizePreview(){
+        previewRect = previewCanvas.getBoundingClientRect();
+        const d = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+        previewCanvas.width = Math.floor(previewRect.width * d);
+        previewCanvas.height = Math.floor(previewRect.height * d);
+        pctx.setTransform(d, 0, 0, d, 0, 0);
+        drawPreview(currentIndex);
+      }
+
+      function drawPreview(idx){
+        const p = paintings[idx];
+        const w = previewRect.width;
+        const h = previewRect.height;
+
+        // Background
+        pctx.clearRect(0,0,w,h);
+        const bg = pctx.createLinearGradient(0,0,w,h);
+        bg.addColorStop(0, mix(palette.cream, p.accents[0], 0.10));
+        bg.addColorStop(1, mix(palette.paper, p.accents[2] || palette.ink, 0.12));
+        pctx.fillStyle = bg;
+        pctx.fillRect(0,0,w,h);
+
+        // Frame
+        const pad = clamp(Math.min(w,h)*0.06, 14, 26);
+        roundRect(pctx, pad, pad, w-pad*2, h-pad*2, 18);
+        pctx.save();
+        pctx.clip();
+        drawPaintingPreview(pctx, pad, pad, w-pad*2, h-pad*2, p.accents, idx+11);
+
+        // subtle grain (small area for performance)
+        try { drawNoise(pctx, pad, pad, Math.floor(w-pad*2), Math.floor(h-pad*2), 0.035); } catch(e){}
+
+        pctx.restore();
+
+        // Overlay label
+        const label = `${p.id} • ${p.title}`;
+        pctx.font = `800 12px Inter, sans-serif`;
+        const lw = pctx.measureText(label).width + 22;
+        const lh = 28;
+
+        const lx = pad + 10;
+        const ly = pad + 10;
+
+        pctx.save();
+        pctx.shadowColor = "rgba(0,0,0,.22)";
+        pctx.shadowBlur = 18;
+        pctx.shadowOffsetY = 10;
+
+        roundRect(pctx, lx, ly, lw, lh, 999);
+        pctx.fillStyle = "rgba(19,19,21,.55)";
+        pctx.fill();
+        pctx.restore();
+
+        pctx.strokeStyle = "rgba(255,255,255,.20)";
+        pctx.lineWidth = 1;
+        roundRect(pctx, lx, ly, lw, lh, 999);
+        pctx.stroke();
+
+        pctx.fillStyle = "rgba(244,239,232,.92)";
+        pctx.fillText(label, lx+11, ly+18.5);
+      }
+
+      function openModal(idx){
+        currentIndex = idx;
+        const p = paintings[idx];
+
+        modalTitle.textContent = p.title;
+        modalPrice.textContent = p.price;
+        modalMeta.textContent = `A curated piece from Tabarosince87. Click below to message on WhatsApp about "${p.title}" (${p.id}).`;
+        waBtn.href = waLinkFor(p);
+
+        setAriaHidden(modal, false);
+        document.body.style.overflow = "hidden";
+
+        // Resize preview after modal is visible
+        requestAnimationFrame(() => {
+          resizePreview();
+          closeModalBtn.focus();
+        });
+      }
+
+      function closeModal(){
+        setAriaHidden(modal, true);
+        document.body.style.overflow = "";
+      }
+
+      closeModalBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (ev) => {
+        if(ev.target === modal) closeModal();
+      });
+      window.addEventListener("keydown", (ev) => {
+        if(modal.getAttribute("aria-hidden") === "false" && ev.key === "Escape") closeModal();
+        if(modal.getAttribute("aria-hidden") === "false" && (ev.key === "ArrowRight")) {
+          currentIndex = (currentIndex + 1) % paintings.length;
+          openModal(currentIndex);
+        }
+        if(modal.getAttribute("aria-hidden") === "false" && (ev.key === "ArrowLeft")) {
+          currentIndex = (currentIndex - 1 + paintings.length) % paintings.length;
+          openModal(currentIndex);
+        }
+      });
+
+      nextBtn.addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % paintings.length;
+        openModal(currentIndex);
+      });
+
+      // ---------- IntersectionObserver reveal ----------
+      const reveals = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if(e.isIntersecting){
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        })
+      }, { threshold: 0.12 });
+      reveals.forEach(el => io.observe(el));
+
+      // ---------- Scroll button ----------
+      document.getElementById("scrollToGallery").addEventListener("click", () => {
+        document.getElementById("galleryWrap").scrollIntoView({behavior:"smooth", block:"center"});
+      });
+
+      // ---------- Resize ----------
+      window.addEventListener("resize", () => {
+        resize();
+        if(modal.getAttribute("aria-hidden") === "false") resizePreview();
+      });
+
+      // Kick off
+      resize();
+      render();
+    })();
+  </script>
+</body>
+</html>
